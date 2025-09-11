@@ -1,23 +1,17 @@
 services:
   mysql:
-    image: mysql:8.0
+    image: mysql:8.0 # Official MySQL image from Docker Hub
     container_name: mysql_container
+    restart: always # Always restart the container if it stops
     environment:
       MYSQL_ROOT_PASSWORD: my-secret-pw
       MYSQL_DATABASE: demo_db
       MYSQL_USER: demo_user
       MYSQL_PASSWORD: demo_password
     ports:
-      - "3308:3308"
+      - "3308:3306"
     volumes:
       - mysql_data:/var/lib/mysql #Persistent data as Docker volume
-  adminer:
-    image: adminer
-    container_name: adminer_ui
-    ports:
-      - "8080:8080"
-    depends_on:
-      - mysql
 
 volumes:
   mysql_data:
